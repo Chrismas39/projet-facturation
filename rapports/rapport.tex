@@ -1,0 +1,37 @@
+﻿\\documentclass[12pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[french]{babel}
+\\usepackage{geometry}
+\\geometry{margin=2.5cm}
+
+\\title{Rapport de Projet: Systeme de Facturation Web}
+\\author{Supermarche - Application PHP Procedurale}
+\\date{\\today}
+
+\\begin{document}
+\\maketitle
+
+\\section{Contexte}
+Le projet remplace la saisie manuelle en caisse par une application web basee sur la lecture de codes-barres.
+
+\\section{Objectifs atteints}
+\\begin{itemize}
+  \\item Authentification securisee avec mots de passe haches.
+  \\item Gestion des produits avec stockage JSON.
+  \\item Facturation automatique avec calcul HT, TVA (18\\%), TTC.
+  \\item Mise a jour automatique du stock apres vente.
+  \\item Separation des roles: caissier, manager, admin.
+\\end{itemize}
+
+\\section{Architecture}
+L'application est construite en PHP procedurale, sans base de donnees relationnelle. Toutes les donnees sont en JSON.
+
+\\section{Securite}
+\\begin{itemize}
+  \\item Utilisation de \\texttt{password\\_hash()} et \\texttt{password\\_verify()}.
+  \\item Controle d'acces par role.
+  \\item Protection CSRF sur les formulaires.
+  \\item Ecriture fichier avec verrouillage (\\texttt{flock}).
+\\end{itemize}
+
+\\end{document}
